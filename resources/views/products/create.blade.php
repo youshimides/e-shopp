@@ -1,4 +1,6 @@
-<x-main-layout>
+<x-main-layout
+    title="ESHOP - Создать товар" 
+    description="Выставите свой товар на продажу в лучшем магазине ESHOP!">
     <div class="container mx-auto">
         <form action="{{route('products.store')}}" method="POST">
             @csrf

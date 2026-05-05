@@ -7,10 +7,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
 
-// Главная страница
 Route::get('/', [PageController::class, 'home'])->name('home');
 
-// Продукты
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
 Route::post('/products', [ProductController::class, 'store'])->name('products.store');
@@ -18,15 +16,15 @@ Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name
 Route::get('/products/{product:slug}/edit', [ProductController::class, 'edit'])->name('products.edit');
 Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
 Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+// Route::get('/contacts', function () {
+//     return view('products.contacts');
+// })->name('contacts');
 
-// Категории
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
 
-// Заказы
 Route::get('/orders/show', [OrderController::class, 'show'])->name('orders.show');
 
-// Dashboard и профиль
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

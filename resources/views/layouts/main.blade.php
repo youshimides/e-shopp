@@ -1,118 +1,132 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>ESHOP - Главная</title>
-    <meta name="description" content="{{ 'Лучший интернет-магазин с широким ассортиментом товаров' }}">
+    <title>{{ $title ?? 'ESHOP' }}</title>
+    <meta name="description" content="Премиальный интернет-магазин с широким ассортиментом">
+    <meta name="keyword" content="eshop">
     
     {{-- Tailwind CSS CDN --}}
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // emerald-500
+                        primaryDark: '#059669', // emerald-600
+                        accent: '#ecfdf5', // emerald-50
+                    }
+                }
+            }
+        }
+    </script>
     
-    {{-- Heroicons --}}
-    <script src="https://unpkg.com/@heroicons/react/24/outline/index.js" defer></script>
-    
-    {{-- Кастомные стили (только для базовых настроек) --}}
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body {
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+        }
+        .search-gradient {
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
         }
     </style>
     
     @stack('styles')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-50 font-sans text-gray-800">
+<body class="bg-slate-50 text-slate-900">
 
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <a href="{{ route('home') }}" class="flex items-center gap-2 group">
-                    <div class="text-3xl font-bold tracking-tight">
-                        <span class="text-[#0ab4b4]">E</span><span class="text-gray-800">SHOP</span>
+    <header class="bg-white/80 border-b border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-8">
+                
+                <a href="{{ route('home') }}" class="flex-shrink-0 flex items-center gap-2 group">
+                    <div class="w-30 h-10 bg-primary rounded-l flex items-center justify-center text-white shadow-lg ">
+                        <span class="text-xl font-bold italic">eshop</span>
                     </div>
+                    
                 </a>
 
-                <div class="flex-1 max-w-md mx-auto lg:mx-0 w-full">
-                    <form action="#" method="GET" class="relative">
+                <!-- Search Bar -->
+                <div class="hidden md:block flex-1 max-w-xl">
+                    <form action="#" method="GET" class="relative group">
                         <input 
                             type="text" 
                             name="search" 
-                            placeholder="Поиск товаров..." 
-                            class="w-full px-4 py-2 pl-10 pr-12 rounded-full border border-gray-300 focus:border-[#0ab4b4] focus:outline-none focus:ring-1 focus:ring-[#0ab4b4] transition"
+                            placeholder="Поиск" 
+                            class="w-full bg-slate-100 px-5 py-2.5 pl-12 rounded-2xl border-none focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all outline-none text-sm"
                         >
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <button type="submit" class="absolute right-2 top-1/2 transform -translate-y-1/4 bg-[#0ab4b4] hover:bg-[#089999] text-white px-3 py-1 rounded-full text-sm transition">Найти</button>
+                        <button type="submit" class="absolute right-1.5 top-2/2 -translate-y-1/2 search-gradient text-white px-5 py-1.5 rounded-xl text-sm font-semibold shadow-md hover:opacity-90 transition">
+                            Найти
+                        </button>
                     </form>
                 </div>
 
-                <nav>
-                    <ul class="flex flex-wrap justify-center gap-6 md:gap-8">
-                        <li>
-                            <a href="{{ route('products.index') }}" class="text-gray-700 hover:text-[#0ab4b4] transition font-medium {{ request()->routeIs('products.index') ? 'text-[#0ab4b4] border-b-2 border-[#0ab4b4] pb-1' : '' }}">
-                                Главная
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('products.create') }}" class="text-gray-700 hover:text-[#0ab4b4] transition font-medium {{ request()->routeIs('products.create') ? 'text-[#0ab4b4] border-b-2 border-[#0ab4b4] pb-1' : '' }}">
-                                Создать продукт
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" class="text-gray-700 hover:text-[#0ab4b4] transition font-medium">
-                                Контакты
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                <div class="flex items-center gap-4">
+                    <nav class="hidden lg:block">
+                        <ul class="flex items-center gap-8 text-sm font-semibold text-slate-600">
+                            <li><a href="{{ route('products.index') }}" class="hover:text-primary transition {{ request()->routeIs('products.index') ? 'text-primary' : '' }}">Каталог</a></li>
+                            <li><a href="{{ route('products.create') }}" class="hover:text-primary transition">Добавить</a></li>
+                            <li><a href="{{ route('categories.index') }}" class="hover:text-primary transition">Категории</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="h-8 w-[1px] bg-slate-200 mx-2 hidden sm:block"></div>
 
-                <a href="#" class="relative flex items-center gap-2 bg-gray-100 hover:bg-[#0ab4b4] hover:text-white px-4 py-2 rounded-full transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6M17 13l1.5 6M9 21h6M12 21v-6" />
-                    </svg>
-                    <span class="text-sm font-medium">Корзина</span>
-                </a>
+                    <a href="#" class="group relative p-2.5 bg-accent rounded-2xl text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 13H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-primaryDark text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full border-2 border-white font-bold group-hover:scale-110 transition">0</span>
+                    </a>
+                </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-grow py-8">
+    <main class="flex-grow py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             @if(session('success'))
-                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-4">
-                    {{ session('success') }}
+                <div class="flex items-center gap-3 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 p-4 rounded-r-xl mb-8 animate-fade-in shadow-sm">
+                    <svg class="h-5 w-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    <span class="font-medium">{{ session('success') }}</span>
                 </div>
             @endif
-            
-            @if(session('error'))
-                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
-                    {{ session('error') }}
-                </div>
-            @endif
-            
-            {{ $slot }}
+
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-xl shadow-slate-200/60 min-h-[400px]">
+                {{ $slot }}
+            </div>
         </div>
     </main>
 
-    <footer class="bg-gray-900 text-gray-400 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-gray-800">
-                <div class="flex-1">
-                    <h4 class="text-white font-semibold mb-4 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#0ab4b4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l5 5a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-5-5A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                        </svg>
-                        Категории товаров
-                    </h4>
-                    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-sm">
+    <footer class="bg-slate-900 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                            <span class="font-bold">e</span>
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-tight">SHOP</span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6 italic text-slate-400">
+                       e shop
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Категории</h4>
+                    <ul class="space-y-3 text-sm">
                         @foreach($categories as $category)
                             <li>
-                                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="hover:text-[#0ab4b4] transition">
+                                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="hover:text-primary transition flex items-center gap-2 group">
+                                    <span class="w-1 h-1 bg-slate-700 group-hover:bg-primary rounded-full transition-colors"></span>
                                     {{ $category->title }}
                                 </a>
                             </li>
@@ -120,21 +134,17 @@
                     </ul>
                 </div>
 
-                <div class="md:text-right">
-                    <h4 class="text-white font-semibold mb-4 flex items-center gap-2 md:justify-end">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#0ab4b4]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        О магазине
-                    </h4>
-                    <p class="text-sm">Лучшие товары по лучшим ценам</p>
-                    <p class="text-sm mt-1">Быстрая доставка по всей стране</p>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Покупателям</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-primary transition tracking-wide">Доставка и оплата</a></li>
+                        <li><a href="#" class="hover:text-primary transition tracking-wide">Возврат товара</a></li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="text-center text-sm text-gray-500 pt-6">
-                © 2026 ESHOP. Все права защищены. <br>
-                create by serliosss
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy;del 2026</p>
             </div>
         </div>
     </footer>
